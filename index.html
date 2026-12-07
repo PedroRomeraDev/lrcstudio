@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LRC Studio</title>
+  <link rel="stylesheet" href="/res/style/syle.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Herramienta de sincronización</div>
+    <h1>LRC Studio</h1>
+    <p>Sincroniza cada línea de tu letra con el momento exacto de la canción.</p>
+  </header>
+
+  <section class="panel">
+    <div class="section-title">
+      <h2>1. Letra de la canción</h2>
+      <span class="hint">Una línea = una marca de tiempo</span>
+    </div>
+    <textarea id="lyrics" spellcheck="false" placeholder="Pega o escribe aquí la letra.
+
+Cada salto de línea será una línea independiente del archivo LRC."></textarea>
+    <div class="lyrics-preview" id="lyricsPreview" aria-live="polite">
+      <div class="lyrics-empty">Al principio no habrá ninguna línea marcada. Cada pulsación de Espacio marcará la línea correspondiente.</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-title"><h2>2. Selecciona el audio</h2></div>
+    <div class="file-row">
+      <input id="audioFile" type="file" accept="audio/*">
+      <span class="track-name" id="trackName">Ninguna canción seleccionada</span>
+    </div>
+    <audio id="audio" controls preload="metadata"></audio>
+  </section>
+
+  <section class="panel">
+    <div class="section-title">
+      <h2>3. Sincronización</h2>
+      <span class="hint">Espacio marca la siguiente línea sin sincronizar</span>
+    </div>
+    <div class="clock" id="clock">00:00.00</div>
+    <div class="clock-label">Tiempo actual de reproducción</div>
+    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+    <div class="transport">
+      <button class="primary" id="playBtn" disabled>▶ Reproducir</button>
+      <button class="mark" id="markBtn" disabled>⏎ Marcar línea · Espacio</button>
+      <button id="pauseBtn" disabled>Ⅱ Pausar</button>
+      <button id="undoBtn" disabled>↶ Deshacer</button>
+      <button class="danger" id="resetBtn" disabled>⟲ Reset</button>
+    </div>
+    <div class="bottom-row">
+      <span class="counter" id="counter">0 líneas marcadas</span>
+      <button class="primary" id="downloadBtn" disabled>↓ Descargar archivo .LRC</button>
+    </div>
+    <div class="status" id="status" role="status">Carga una canción y pega la letra para comenzar.</div>
+  </section>
+</main>
+
+<script src="/res/script/script.js"></script>
+</body>
+</html>
